@@ -1,7 +1,8 @@
+import { useEffect, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
 export const ProductCard = (props) => {
-  console.log(props);
+  // console.log(props);
 
   return (
     <>
@@ -233,116 +234,131 @@ export const ProductCard = (props) => {
 }
 
 export const ProductSection = () => {
-           //Using List Operator
-  const productData = [
+  //Using List Operator
+    const productData = [
+      {
+        product_name: "Vivo",
+      offer: "90",
+      price: "16000",
+      view: "799",
+      product_img:
+         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfRrEjfUihPhkXPkx97HL0dVJYMFf19UQSBkI6ZNcmdw&s"
+    },
+     {
+      product_name: "Samsung",
+      offer: "85",
+      price: "22000",
+      view: "1250",
+      product_img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf"
+    },
     {
-      product_name: "Vivo",
-    offer: "90",
-    price: "16000",
-    view: "799",
-    product_img:
-       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfRrEjfUihPhkXPkx97HL0dVJYMFf19UQSBkI6ZNcmdw&s"
-  },
-   {
-    product_name: "Samsung",
-    offer: "85",
-    price: "22000",
-    view: "1250",
-    product_img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf"
+      product_name: "iPhone",
+      offer: "75",
+      price: "65000",
+      view: "2500",
+      product_img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab"
+    },
+    {
+      product_name: "Redmi",
+      offer: "80",
+      price: "14000",
+      view: "950",
+      product_img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+    },
+    {
+      product_name: "Oppo",
+      offer: "70",
+      price: "18000",
+      view: "1100",
+      product_img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfg3KssvL2jlTJyJ1lz9HZLbY0uglNGMC6h-Xfxma2aw&s=10"
+    },
+    {
+      product_name: "Realme",
+      offer: "65",
+      price: "12500",
+      view: "850",
+      product_img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd"
+    },
+    {
+      product_name: "OnePlus",
+      offer: "60",
+      price: "35000",
+      view: "1800",
+      product_img: "https://images.unsplash.com/photo-1605236453806-6ff36851218e"
+    },
+    {
+      product_name: "Nothing",
+      offer: "55",
+      price: "28000",
+      view: "1450",
+      product_img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97"
+    },
+    {
+    product_name: "iQOO",
+    offer: "40",
+    price: "24000",
+    view: "980",
+    product_img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNp1T-aORS4BosvLk6cmvwar6iu2uEgmeKeb4AsRkznA&s=10"
   },
   {
-    product_name: "iPhone",
-    offer: "75",
-    price: "65000",
-    view: "2500",
-    product_img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab"
-  },
-  {
-    product_name: "Redmi",
-    offer: "80",
-    price: "14000",
-    view: "950",
+    product_name: "Poco",
+    offer: "35",
+    price: "15000",
+    view: "1150",
     product_img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
   },
   {
-    product_name: "Oppo",
-    offer: "70",
-    price: "18000",
-    view: "1100",
-    product_img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfg3KssvL2jlTJyJ1lz9HZLbY0uglNGMC6h-Xfxma2aw&s=10"
-  },
-  {
-    product_name: "Realme",
-    offer: "65",
-    price: "12500",
-    view: "850",
+    product_name: "Asus",
+    offer: "30",
+    price: "32000",
+    view: "870",
     product_img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd"
   },
   {
-    product_name: "OnePlus",
-    offer: "60",
-    price: "35000",
-    view: "1800",
-    product_img: "https://images.unsplash.com/photo-1605236453806-6ff36851218e"
-  },
-  {
-    product_name: "Nothing",
-    offer: "55",
-    price: "28000",
-    view: "1450",
-    product_img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97"
-  },
-  {
-  product_name: "iQOO",
-  offer: "40",
-  price: "24000",
-  view: "980",
-  product_img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNp1T-aORS4BosvLk6cmvwar6iu2uEgmeKeb4AsRkznA&s=10"
-},
-{
-  product_name: "Poco",
-  offer: "35",
-  price: "15000",
-  view: "1150",
-  product_img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
-},
-{
-  product_name: "Asus",
-  offer: "30",
-  price: "32000",
-  view: "870",
-  product_img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd"
-},
-{
-  product_name: "Lava",
-  offer: "25",
-  price: "11000",
-  view: "650",
-  product_img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab"
-}
-];
+    product_name: "Lava",
+    offer: "25",
+    price: "11000",
+    view: "650",
+    product_img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab"
+  }
+  ];
+               //Fetch Method Api call
+  // const [productData, setProductData] = useState([]);
+
+  // const fetchProductData = async () => {
+  //   const data = await fetch("https://dummyjson.com/products")
+  //   const res = await data.json()
+  //   // console.log(res.products);
+  //   setProductData(res.products)      // => Re-render issue
+  // }
+  // useEffect(() => {
+  //   fetchProductData();
+  // }, [])
+
+
   return (
     <section className="bg-gray-50 py-8 antialiased dark:bg-gray-900 md:py-12">
       <div className="mx-auto max-w-screen-xl px-4 2xl:px-0">
         {/* Heading & Filters */}
 
         <div className="mb-4 grid gap-4 sm:grid-cols-2 md:mb-8 lg:grid-cols-3 xl:grid-cols-4">
-          { productData.map((item, index)=>{
-            console.log(index);
-            console.log(uuidv4());
-            
+          {productData.map((item, index) => {
+            // console.log(index);
+            // console.log(uuidv4());
+
             return (
               <ProductCard
-              key={uuidv4()}
-              product_name= {item.product_name}
-              offer={item.offer}
-              price={item.price}
-              view={item.view}
-              product_img={item.product_img}
+                key={uuidv4()}
+                product_name={item.product_name}
+                offer={item.offer}
+                price={item.price}
+                view={item.view}
+                product_count={item.product_count}
+                product_img={item.product_img}
               />
             )
           })}
-          
+
           {/* <ProductCard
           product_name={"Apple"} 
           offer={35} 

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const HeroSection = () => {
     return (
        <section className="bg-white dark:bg-gray-900">
@@ -10,8 +12,9 @@ const HeroSection = () => {
         From checkout to global sales tax compliance, companies around the world
         use Flowbite to simplify their payment stack.
       </p>
-      <a
-        href="#"
+      {/* //My VIdeo */}
+      <Link
+        to={"https://ik.imagekit.io/e68e8p497/kodai.mp4?updatedAt=1796099199720"}
         className="inline-flex items-center justify-center px-5 py-3 mr-3 text-base font-medium text-center text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900"
       >
         Get started
@@ -27,7 +30,7 @@ const HeroSection = () => {
             clipRule="evenodd"
           />
         </svg>
-      </a>
+      </Link>
       <a
         href="#"
         className="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-gray-900 border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:text-white dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-800"
