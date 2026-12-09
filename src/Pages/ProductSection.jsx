@@ -240,105 +240,118 @@ export const ProductCard = (props) => {
   )
 }
 
+       //Extra future Brand name HOC Function
+const ProductBrandWithUi = (Component) => {
+  const ProductBrand = (props) => {
+    return(
+      <div>
+        <h1 className="mb-2 text-lg font-semibold text-white">{props.brand}</h1>
+        <Component {...props} />
+      </div>
+    )
+  }
+  return ProductBrand;
+}
+
 export const ProductSection = () => {
   //Using List Operator
-    const productData = [
-      {
-        product_name: "Vivo",
-      offer: "90",
-      price: "16000",
-      view: "799",
-      product_img:
-         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfRrEjfUihPhkXPkx97HL0dVJYMFf19UQSBkI6ZNcmdw&s"
-    },
-     {
-      product_name: "Samsung",
-      offer: "85",
-      price: "22000",
-      view: "1250",
-      product_img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf"
-    },
-    {
-      product_name: "iPhone",
-      offer: "75",
-      price: "65000",
-      view: "2500",
-      product_img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab"
-    },
-    {
-      product_name: "Redmi",
-      offer: "80",
-      price: "14000",
-      view: "950",
-      product_img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
-    },
-    {
-      product_name: "Oppo",
-      offer: "70",
-      price: "18000",
-      view: "1100",
-      product_img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfg3KssvL2jlTJyJ1lz9HZLbY0uglNGMC6h-Xfxma2aw&s=10"
-    },
-    {
-      product_name: "Realme",
-      offer: "65",
-      price: "12500",
-      view: "850",
-      product_img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd"
-    },
-    {
-      product_name: "OnePlus",
-      offer: "60",
-      price: "35000",
-      view: "1800",
-      product_img: "https://images.unsplash.com/photo-1605236453806-6ff36851218e"
-    },
-    {
-      product_name: "Nothing",
-      offer: "55",
-      price: "28000",
-      view: "1450",
-      product_img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97"
-    },
-    {
-    product_name: "iQOO",
-    offer: "40",
-    price: "24000",
-    view: "980",
-    product_img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNp1T-aORS4BosvLk6cmvwar6iu2uEgmeKeb4AsRkznA&s=10"
-  },
-  {
-    product_name: "Poco",
-    offer: "35",
-    price: "15000",
-    view: "1150",
-    product_img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
-  },
-  {
-    product_name: "Asus",
-    offer: "30",
-    price: "32000",
-    view: "870",
-    product_img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd"
-  },
-  {
-    product_name: "Lava",
-    offer: "25",
-    price: "11000",
-    view: "650",
-    product_img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab"
-  }
-  ];
+  //   const productData = [
+  //     {
+  //       product_name: "Vivo",
+  //     offer: "90",
+  //     price: "16000",
+  //     view: "799",
+  //     product_img:
+  //        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfRrEjfUihPhkXPkx97HL0dVJYMFf19UQSBkI6ZNcmdw&s"
+  //   },
+  //    {
+  //     product_name: "Samsung",
+  //     offer: "85",
+  //     price: "22000",
+  //     view: "1250",
+  //     product_img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf"
+  //   },
+  //   {
+  //     product_name: "iPhone",
+  //     offer: "75",
+  //     price: "65000",
+  //     view: "2500",
+  //     product_img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab"
+  //   },
+  //   {
+  //     product_name: "Redmi",
+  //     offer: "80",
+  //     price: "14000",
+  //     view: "950",
+  //     product_img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+  //   },
+  //   {
+  //     product_name: "Oppo",
+  //     offer: "70",
+  //     price: "18000",
+  //     view: "1100",
+  //     product_img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfg3KssvL2jlTJyJ1lz9HZLbY0uglNGMC6h-Xfxma2aw&s=10"
+  //   },
+  //   {
+  //     product_name: "Realme",
+  //     offer: "65",
+  //     price: "12500",
+  //     view: "850",
+  //     product_img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd"
+  //   },
+  //   {
+  //     product_name: "OnePlus",
+  //     offer: "60",
+  //     price: "35000",
+  //     view: "1800",
+  //     product_img: "https://images.unsplash.com/photo-1605236453806-6ff36851218e"
+  //   },
+  //   {
+  //     product_name: "Nothing",
+  //     offer: "55",
+  //     price: "28000",
+  //     view: "1450",
+  //     product_img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97"
+  //   },
+  //   {
+  //   product_name: "iQOO",
+  //   offer: "40",
+  //   price: "24000",
+  //   view: "980",
+  //   product_img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNp1T-aORS4BosvLk6cmvwar6iu2uEgmeKeb4AsRkznA&s=10"
+  // },
+  // {
+  //   product_name: "Poco",
+  //   offer: "35",
+  //   price: "15000",
+  //   view: "1150",
+  //   product_img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+  // },
+  // {
+  //   product_name: "Asus",
+  //   offer: "30",
+  //   price: "32000",
+  //   view: "870",
+  //   product_img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd"
+  // },
+  // {
+  //   product_name: "Lava",
+  //   offer: "25",
+  //   price: "11000",
+  //   view: "650",
+  //   product_img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab"
+  // }
+  // ];
   //Fetch Method Api call
 
-  // const { isLoading, productData } = useFetchProductData();
+  const { isLoading, productData } = useFetchProductData();
 
-  // if (isLoading) {
-  //   return <h1>Is Loading...</h1>
-  // } else {
-    
-  // }
-return (
+  const ProductBrandUi = ProductBrandWithUi(ProductCard);
+
+  if (isLoading) {
+    return <h1>Is Loading...</h1>
+  } else {
+    return (
       <section className="bg-gray-50 py-8 antialiased dark:bg-gray-900 md:py-12">
         <div className="mx-auto max-w-screen-xl px-4 2xl:px-0">
           {/* Heading & Filters */}
@@ -349,14 +362,15 @@ return (
               // console.log(uuidv4());
               return (
                 <div key={uuidv4()} >
-                  <ProductCard
+                  <ProductBrandUi
+                 brand={item.brand || "No Brand"}
                     product_id={item.id}
                     product_name={item.title}
-                    offer={item.offer}
+                    offer={item.discountPercentage}
                     price={item.price}
                     view={item.stock}
                     product_count={item.rating}
-                    product_img={item.product_img}
+                    product_img={item.thumbnail}
                   />
                 </div>
 
@@ -377,5 +391,7 @@ return (
       </section>
 
     )
+  }
+
 
 }

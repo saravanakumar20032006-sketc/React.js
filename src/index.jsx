@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 import "../src/index.css";
 import Header from "./components/HeaderSection";
@@ -7,13 +7,19 @@ import FooterSection from "./components/FooterSection";
 import { ProductSection } from "./Pages/ProductSection";
 import Counter from "./Pages/Counter";
 import Comments from "./Pages/Comments";
-import { createBrowserRouter, Link, Outlet, RouterProvider, useParams  } from "react-router-dom";
+import { createBrowserRouter, Link, Outlet, RouterProvider, useParams } from "react-router-dom";
 import HomePage from "./Pages/HomePage";
-import ProductDetailPage from "./Pages/ProductDetailPage";
+// import ProductDetailPage from "./Pages/ProductDetailPage";
 import ErrorPage from "./Pages/ErrorPage";
 import Contact from "./Pages/Contact/Contact";
 import ImagePage from "./Pages/ImagePage";
-
+import ComponentA from "./Pages/Component/ComponentA";
+import { AppProvider } from "./context/AppContext";
+import ComponentC from "./Pages/Component/ComponentC";
+import Expensive from "./Pages/Expensive";
+ 
+        //   Lazy Suspence         React Optimization
+const ProductDetailPage = lazy(()=> import("./Pages/ProductDetailPage"))
 
 // => JSX Unnderstanding Babel JS
 // => Bable Js Return -> React.createElement()   =>Js Object  => Browser Understand
@@ -45,8 +51,8 @@ const AppLayoutes = () => {
     return (
         <>
             <Header />
-            <Outlet />              
-             {/* //Understanding The element Childern */}
+            <Outlet />
+            {/* //Understanding The element Childern */}
             {/* <Counter /> */}
             {/* <HeroSection /> */}
             {/* <ProductSection /> */}
@@ -90,7 +96,9 @@ const Route = createBrowserRouter([
             },
             {
                 path: "/product/:product_id",        //Object
-                element: <ProductDetailPage />
+                element: <Suspense fallback={<div className=" text-white bg-black text-center" > Loading Page....</div>} >
+                     <ProductDetailPage />
+                </Suspense>
             },
             {
                 path: "/contact",
@@ -99,8 +107,16 @@ const Route = createBrowserRouter([
             {
                 path: "/image",
                 element: <ImagePage />
+            },
+            {
+                path: "/component",
+                element: <ComponentC />
+            },
+            {
+                path: "/expencive",
+                element: <Expensive />
             }
-            
+
         ],
         errorElement: <ErrorPage />
     }
@@ -109,5 +125,8 @@ const Route = createBrowserRouter([
 //React , Raect-Dom
 const reactHeading = React.createElement("h1", null, "Welcome Full  Stack Developer Saro...❤️‍🩹 ")
 const reactRoot = ReactDOM.createRoot(document.getElementById("root"))
-
-reactRoot.render(<RouterProvider router={Route} />)
+//Total page Render Area
+reactRoot.render(
+    <AppProvider>
+        <RouterProvider router={Route} />
+    </AppProvider>)
